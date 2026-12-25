@@ -1,24 +1,20 @@
-# Tiến độ và đóng góp của đội
+# Tiến độ dự án ITSC Hub
 
-Dùng Issues để theo dõi việc đang làm và tab Pull requests để xem review, PR đã merge. Dùng bảng này khi đội rà soát với mentor hoặc chuẩn bị bàn giao. Các số liệu chính thức theo tracking của BTC.
+Dùng **GitHub Issues**, **Milestones** và tab **Pull Requests** để theo dõi tiến độ theo 8 giai đoạn phát triển.
 
-| Thành viên / GitHub | Issue phụ trách | PR đã merge (link) | Người review | Tình trạng xác nhận PR hợp lệ |
-|---|---|---|---|---|
-| Thành viên 1 — chưa cập nhật | Chưa có | Chưa có | Chưa có | Chờ BTC xác nhận |
-| Thành viên 2 — chưa cập nhật | Chưa có | Chưa có | Chưa có | Chờ BTC xác nhận |
-| Thành viên 3 — chưa cập nhật | Chưa có | Chưa có | Chưa có | Chờ BTC xác nhận |
-| Thành viên 4 — chưa cập nhật | Chưa có | Chưa có | Chưa có | Chờ BTC xác nhận |
+- **Người phát triển chính:** `bachkimanhh-bit` (dự án cá nhân).
+- **Trạng thái review chéo:** Cần phối hợp với **Mentor / người review được BTC ITSC Commit chấp nhận** (không tự giả lập review).
 
-Mỗi người phải có **ít nhất hai PR hợp lệ** được merge vào `main`, có review chéo. Tách PR theo mục tiêu thực chất; không chỉ đếm tổng của đội. Xem cách lọc PR trong [GitHub workflow](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/github-workflow.md).
+## Bảng theo dõi các giai đoạn
 
-## Rà soát cùng mentor
-
-- [ ] Mỗi người đều có Issue với đầu ra rõ ràng và phù hợp năng lực.
-- [ ] Người mới được hỗ trợ thực hiện phần việc của mình, không dùng chung tài khoản để người khác làm hộ.
-- [ ] Kiểm tra việc đang chờ, ai cần hỗ trợ và PR nào chưa có người review.
-- [ ] Mỗi thành viên đủ chỉ tiêu, có bằng chứng review và giải thích được thay đổi.
-- [ ] Cập nhật việc còn thiếu và người hỗ trợ; đối chiếu tracking chính thức.
-
-## Hỏi mentor hiệu quả
-
-Gửi link Issue/PR, mục tiêu, branch/commit, các bước tái hiện, kết quả mong đợi/thực tế và những cách đã thử. Loại secret khỏi log/ảnh. Khi mentor không thể hỗ trợ, liên hệ backup của đội theo kênh BTC cung cấp: Đội 1 An/Khuê; Đội 2 Thư/Hiếu; Đội 3 Hoàng/Bibi.
+| Giai đoạn | Mô tả | Trạng thái | Ghi chú |
+|---|---|---|---|
+| Giai đoạn 0 | Khởi tạo repository, cấu hình, README, Issues & Git workflow | Hoàn thành bước khởi tạo | Chờ xác nhận trước khi sang Giai đoạn 1 |
+| Giai đoạn 1 | Phân tích yêu cầu và kiến trúc | Chưa bắt đầu | Xem Issue Giai đoạn 1 |
+| Giai đoạn 2 | Thiết kế UI/UX | Chưa bắt đầu | Phụ thuộc Giai đoạn 1 |
+| Giai đoạn 3 | Xây dựng Frontend (3 module MVP) | Chưa bắt đầu | Phụ thuộc Giai đoạn 2 |
+| Giai đoạn 4 | Xây dựng Database (Supabase) và Backend/API | Chưa bắt đầu | Phụ thuộc Giai đoạn 1 |
+| Giai đoạn 5 | Tích hợp AI / RAG / Gemini | Chưa bắt đầu | Phụ thuộc Giai đoạn 4 |
+| Giai đoạn 6 | Tích hợp End-to-End 3 tính năng MVP | Chưa bắt đầu | Phụ thuộc Giai đoạn 3, 4, 5 |
+| Giai đoạn 7 | Kiểm thử, bảo mật và xử lý lỗi | Chưa bắt đầu | Phụ thuộc Giai đoạn 6 |
+| Giai đoạn 8 | Deploy Vercel và hoàn thiện README / hồ sơ nộp | Chưa bắt đầu | Phụ thuộc Giai đoạn 7 |

@@ -1,84 +1,131 @@
-# ITSC Commit · Template Webapp Đội Thi
+# ITSC Hub — Trợ lý Workshop (Trước – Trong – Sau)
 
-> **Tech stack chuẩn:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase · Vercel.
-> Template này được cấu hình sẵn để đội 4 thành viên clone về là chạy được ngay và vibe code có kỷ luật theo đúng quy chế cuộc thi.
+> **Cuộc thi:** ITSC Commit · CLB ITSC · FPT University Đà Nẵng  
+> **Tech Challenge:** AI Integration  
+> **Trạng thái hiện tại:** Đã khởi tạo repository và khung dự án (chưa triển khai code tính năng).
 
 ---
 
-## Cấu trúc thư mục (Repository Tree)
+## 1. Giới thiệu & Vấn đề giải quyết
+
+Trong các buổi workshop kỹ thuật tại CLB (ITSC), Ban tổ chức, Mentor và người tham dự thường gặp gián đoạn ở cả 3 giai đoạn:
+- **Trước workshop:** Tài liệu, slide, link cài đặt môi trường phân tán ở nhiều nơi; người tham gia khó tìm lại nhanh hoặc hỏi đáp trước giờ học.
+- **Trong workshop:** Người tham gia gặp lỗi cài đặt/thực hành nhưng câu hỏi dồn về Host/Mentor cùng lúc, khó theo dõi thứ tự hỗ trợ (HelpQueue), đồng thời điểm danh và thu nhận phản hồi nhanh còn rời rạc.
+- **Sau workshop:** Host/BTC mất nhiều thời gian tổng hợp lại tài liệu, câu hỏi thường gặp và feedback để viết bài recap chia sẻ lại cho thành viên.
+
+**ITSC Hub** giải quyết bài toán này bằng một web app tập trung, xuyên suốt vòng đời workshop **(Trước – Trong – Sau)**, tích hợp AI hỗ trợ hỏi đáp theo tài liệu nội bộ, trợ giúp xử lý ticket và tự động tạo bản nháp recap.
+
+---
+
+## 2. Nhóm người dùng
+
+- **Người tham gia workshop (Attendees):** Xem/tìm tài liệu trước và trong buổi học, hỏi AI dựa trên tài liệu nội bộ, gửi yêu cầu hỗ trợ vào HelpQueue, điểm danh và gửi feedback.
+- **Host / Mentor / Ban tổ chức CLB (Organizers):** Quản lý tài liệu workshop, theo dõi và xử lý HelpQueue/ticket (có AI gợi ý hỗ trợ), xem thống kê điểm danh/feedback và tạo bản nháp recap sau workshop.
+
+---
+
+## 3. Ba tính năng MVP
+
+1. **Knowledge Hub (Trước & Trong workshop):**
+   - Quản lý danh sách tài liệu, phân loại theo chủ đề/metadata.
+   - Tìm kiếm, lọc tài liệu nhanh và tích hợp AI hỏi đáp dựa trên kho tài liệu nội bộ.
+2. **Workshop Operations (Trong workshop):**
+   - Hàng đợi hỗ trợ (**HelpQueue**), tạo và cập nhật trạng thái ticket (`open`, `in_progress`, `resolved`...).
+   - AI/Host gợi ý hỗ trợ xử lý câu hỏi thường gặp, ghi nhận điểm danh và thu thập feedback.
+3. **Recap Studio (Sau workshop):**
+   - Tổng hợp dữ liệu từ tài liệu, các câu hỏi/ticket nổi bật và feedback.
+   - Dùng AI tạo bản nháp recap có cấu trúc, cho phép chỉnh sửa trực tiếp và sao chép nhanh.
+
+---
+
+## 4. Tech Challenge: AI Integration
+
+- Tích hợp **Google Gemini API** (gọi hoàn toàn ở phía Server / Next.js Route Handlers, không lộ key ra client) cho 3 điểm chạm chính:
+  1. **RAG / Hỏi đáp theo tài liệu nội bộ** trong Knowledge Hub (trả lời bám sát ngữ cảnh tài liệu đã lưu, có kiểm soát khi thiếu dữ liệu).
+  2. **AI gợi ý hỗ trợ** cho ticket trong HelpQueue ở Workshop Operations.
+  3. **AI tổng hợp bản nháp Recap** từ dữ liệu tài liệu, câu hỏi và feedback ở Recap Studio.
+- Đảm bảo an toàn hệ thống: xử lý lỗi gọi API/timeout mượt mà, không crash app khi thiếu khóa cấu hình, kiểm soát dữ liệu đầu vào và sử dụng dữ liệu mẫu (không dùng dữ liệu cá nhân thật).
+
+---
+
+## 5. Tech Stack & Cấu trúc dự án
+
+### Tech Stack
+- **Frontend:** Next.js 15 (App Router), TypeScript (`strict: true`), Tailwind CSS, `shadcn/ui`, `lucide-react`
+- **Backend / API:** Next.js Route Handlers (`src/app/api/`)
+- **Database:** Supabase (PostgreSQL, `@supabase/supabase-js`, `@supabase/ssr`, Row Level Security)
+- **AI Integration:** Google Gemini API (server-side)
+- **CI/CD & Hosting:** GitHub Actions (`.github/workflows/ci.yml`), Vercel
+
+### Cấu trúc thư mục
 
 ```text
-repo-doi/
-├── README.md                          # Hướng dẫn chạy, deploy Vercel & thông tin đội
-├── CONTRIBUTING.md                    # Quy định nhánh, commit, review & >= 2 PR hợp lệ/người
-├── AGENTS.md                          # Luật cho AI coding assistant (Next.js + Supabase + Git)
-├── components.json                    # Cấu hình shadcn/ui (style new-york, alias @/)
+itsc-hub/
+├── README.md                          # Tài liệu tổng quan dự án
+├── CONTRIBUTING.md                    # Quy trình GitHub & hướng dẫn đóng góp
+├── AGENTS.md                          # Ngữ cảnh & quy tắc bắt buộc cho AI Coding Agent
+├── components.json                    # Cấu hình shadcn/ui
 ├── package.json                       # Scripts: dev, build, lint, typecheck, test
-├── tsconfig.json                      # TypeScript strict mode, path alias @/* -> ./src/*
+├── tsconfig.json                      # Cấu hình TypeScript
 ├── next.config.ts                     # Cấu hình Next.js
-├── tailwind.config.ts                 # Cấu hình Tailwind CSS + theme variables
-├── .env.example                       # Mẫu biến môi trường Supabase
-├── docs/
-│   ├── design.md                      # Chốt đề, routes, bảng Supabase, schema & UI tokens
-│   └── team-progress.md               # Bảng theo dõi Issue & PR đã merge của 4 thành viên
-├── .agent/
-│   └── skills/                        # Bộ skill cho AI làm việc đúng quy trình đội
-│       ├── issue-to-pr/SKILL.md       # Issue -> code -> typecheck/lint/build -> PR
-│       ├── vibe-code-review/SKILL.md  # Review diff, bảo mật Supabase & hiểu code AI
-│       └── demo-readiness/SKILL.md    # Fresh clone, deploy Vercel, Slide 10 trang, Video 2 phút
+├── tailwind.config.ts                 # Cấu hình Tailwind CSS
+├── .env.example                       # Mẫu biến môi trường (Supabase + Gemini)
+├── .gitignore                         # Loại trừ .env*, node_modules, .next...
 ├── .github/
-│   ├── workflows/ci.yml               # CI tự động chạy lint, typecheck, test & build trên PR
-│   ├── PULL_REQUEST_TEMPLATE.md       # Mẫu PR kèm bảng bằng chứng kiểm tra
-│   └── ISSUE_TEMPLATE/                # Mẫu Bug Report, Feature, Task
+│   ├── workflows/ci.yml               # CI tự động chạy lint, typecheck, test, build
+│   ├── pull_request_template.md       # Mẫu Pull Request chuẩn của dự án
+│   └── ISSUE_TEMPLATE/
+│       ├── task.md                    # Mẫu Issue Task theo giai đoạn/module
+│       ├── feature.yml                # Mẫu Issue Feature
+│       └── bug.yml                    # Mẫu Issue Bug
+├── docs/
+│   ├── design.md                      # Đặc tả kiến trúc, routes, schema DB & UI tokens
+│   └── team-progress.md               # Bảng theo dõi tiến độ theo 8 giai đoạn
 ├── supabase/
-│   └── schema.sql                     # Lược đồ SQL & RLS policy (đồng bộ với Supabase Dashboard)
+│   └── schema.sql                     # Lược đồ SQL & RLS policies trên Supabase
 ├── src/
-│   ├── app/
-│   │   ├── globals.css                # Tailwind & CSS variables của shadcn/ui
-│   │   ├── layout.tsx                 # Root layout & metadata
-│   │   ├── page.tsx                   # Trang chủ khởi đầu (kiểm tra kết nối Supabase an toàn)
-│   │   └── api/health/route.ts        # API health check
-│   ├── components/
-│   │   └── ui/button.tsx              # Component mẫu từ shadcn/ui
+│   ├── app/                           # Frontend pages (App Router) & Backend API routes
+│   │   ├── api/health/route.ts        # API health check khởi đầu
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/                    # UI components (shadcn/ui & module components)
+│   │   └── ui/button.tsx
 │   ├── lib/
-│   │   ├── utils.ts                   # Hàm cn() dùng cho Tailwind/shadcn
-│   │   └── supabase/
-│   │       ├── client.ts              # Supabase client phía Browser (Client Components)
-│   │       └── server.ts              # Supabase client phía Server (Server Components / Route Handlers)
+│   │   ├── ai/                        # Module AI / RAG / Gemini phía server (sẽ triển khai ở Giai đoạn 5)
+│   │   ├── supabase/                  # Supabase client (browser & server)
+│   │   └── utils.ts                   # Tiện ích dùng chung (cn...)
 │   └── types/
-│       └── database.ts                # Kiểu TypeScript cho dữ liệu & bảng Supabase
+│       └── database.ts                # Kiểu TypeScript cho dữ liệu & schema Supabase
 └── tests/
-    └── smoke.test.mjs                 # Kiểm thử smoke mặc định (chạy bằng `npm test`)
+    └── smoke.test.mjs                 # Smoke test cấu trúc repo (`npm test`)
 ```
 
 ---
 
-## 1. Khi mới nhận link repo
+## 6. Hướng dẫn chạy local
 
-1. Mở link repo BTC gửi. Nếu không truy cập được, báo người gửi link để được cấp quyền.
-2. Clone repo về máy và kiểm tra `git status`. [Hướng dẫn trên Windows](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/windows-setup.md)
-3. Bình luận vào Issue **Xác nhận môi trường của từng thành viên** do BTC mở sẵn.
-4. Một bạn mở PR đầu tiên để điền bảng thành viên bên dưới.
-
-## 2. Cài đặt và chạy local (Windows / PowerShell)
-
-**Yêu cầu công cụ:** Node.js **22+** (khớp với CI).
+**Yêu cầu:** Node.js **22+** (khớp với môi trường CI) và npm.
 
 ```powershell
-# 1. Cài đặt thư viện
+# 1. Clone repository
+git clone https://github.com/bachkimanhh-bit/itsc-hub.git
+cd itsc-hub
+
+# 2. Cài đặt dependencies
 npm install
 
-# 2. Tạo file biến môi trường (nếu đã tạo project Supabase)
+# 3. Tạo file biến môi trường local
 Copy-Item .env.example .env.local
-# Mở .env.local và điền NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
+# Mở .env.local và điền các giá trị cấu hình Supabase + Gemini API key
 
-# 3. Chạy ứng dụng ở chế độ phát triển
+# 4. Chạy môi trường phát triển
 npm run dev
 ```
 
-Mở trình duyệt tại `http://localhost:3000`. *(Nếu chưa điền `.env.local`, app vẫn chạy được ở chế độ khởi đầu để đội test giao diện ngay).*
+Mở trình duyệt tại `http://localhost:3000`.
 
-**Các lệnh kiểm tra trước khi mở PR:**
+**Các lệnh kiểm tra chất lượng code trước khi mở PR:**
 
 ```powershell
 npm run lint
@@ -87,38 +134,36 @@ npm test
 npm run build
 ```
 
-**Thêm component `shadcn/ui` mới:**
+---
 
-```powershell
-npx shadcn@latest add card input dialog
-```
+## 7. Biến môi trường
 
-## 3. Deploy lên Vercel
+Xem chi tiết tại [`.env.example`](.env.example). Tuyệt đối không commit `.env.local` hoặc key thật lên GitHub.
 
-1. Kết nối repo đội trên [Vercel](https://vercel.com) (Framework Preset: **Next.js**).
-2. Thêm 2 biến môi trường `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_ANON_KEY` trong **Project Settings → Environment Variables** trên Vercel.
-3. Mỗi lần merge PR vào `main`, Vercel tự động deploy bản mới nhất.
-
-## 4. Quy tắc làm việc & Vibe Coding
-
-- Đọc [đề chính thức](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/project-brief.md) và điền [docs/design.md](docs/design.md) trước khi chia Issue song song.
-- **Không push thẳng lên `main`**. Nhánh dùng `feature/<ten-tinh-nang>` hoặc `fix/<ten-loi>`.
-- Mỗi thành viên cần **tối thiểu 2 PR hợp lệ** được merge vào `main` với review chéo của đồng đội.
-- Khi dùng AI vibe code: AI tự đọc [AGENTS.md](AGENTS.md) và [docs/design.md](docs/design.md). Tác giả bắt buộc đọc `git diff`, chạy thử luồng chính + lỗi, và giải thích được code trước khi merge.
-- Tài liệu chi tiết: [Quy trình GitHub](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/github-workflow.md) · [Playbook 4 thành viên](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/team-playbook.md) · [Bảng tiến độ](docs/team-progress.md).
+| Biến | Phạm vi | Mô tả |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Client & Server | URL của project Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client & Server | Anon public key của Supabase |
+| `GEMINI_API_KEY` | **Chỉ Server** | API key của Google Gemini (không gắn `NEXT_PUBLIC_`) |
 
 ---
 
-## Thông tin sản phẩm và đội (Cập nhật để bàn giao)
+## 8. Người thực hiện & Quy trình làm việc
 
-| Nội dung | Đội điền khi có thông tin |
-|---|---|
-| Sản phẩm | Tên, người dùng, vấn đề, mục tiêu và các chức năng đã hoàn thành |
-| Hồ sơ bàn giao | Link repo, link Vercel deploy, slide tối đa 10 trang, video demo dự phòng tối đa 2 phút |
+- **Mô hình:** Dự án cá nhân — 1 thành viên phát triển chính:
+  - **GitHub:** [`bachkimanhh-bit`](https://github.com/bachkimanhh-bit)
+- **Quy trình GitHub:** `Issue → Feature Branch → Pull Request → Review → Merge vào main`.
+- **Lưu ý quy chế review chéo:** Cuộc thi ITSC Commit yêu cầu PR được review chéo trước khi merge. Do dự án thực hiện cá nhân, tác giả **không tự giả lập review** và sẽ phối hợp với **Mentor / người review được BTC chấp nhận** để thực hiện review hợp lệ.
 
-| Thành viên | Link GitHub cá nhân | Phần việc phụ trách |
-|---|---|---|
-| Thành viên 1 | Cập nhật | Cập nhật |
-| Thành viên 2 | Cập nhật | Cập nhật |
-| Thành viên 3 | Cập nhật | Cập nhật |
-| Thành viên 4 | Cập nhật | Cập nhật |
+---
+
+## 9. Link deploy
+
+- **URL công khai (Vercel):** *Chưa deploy — dự kiến thực hiện ở Giai đoạn 8 sau khi hoàn thiện và kiểm thử MVP.*
+
+---
+
+## 10. Nguồn thư viện & Template
+
+- **Starter Pack chính thức:** [`ITSC-PRJ/itsc-commit-template`](https://github.com/ITSC-PRJ/itsc-commit-template) (CLB ITSC — FPT University Đà Nẵng).
+- **Framework & Thư viện:** [Next.js](https://nextjs.org/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Lucide Icons](https://lucide.dev/), [Supabase](https://supabase.com/), [Google Gemini API](https://ai.google.dev/).

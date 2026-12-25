@@ -1,37 +1,38 @@
-# Đóng góp trong repo đội
+# Đóng góp & Quy trình GitHub (`CONTRIBUTING.md`)
 
-## Quy định cuộc thi
+> **Lưu ý bối cảnh dự án:** **ITSC Hub** được thực hiện theo mô hình dự án cá nhân (`bachkimanhh-bit` là người phát triển duy nhất, có AI Coding Agent hỗ trợ). Mọi quy định nhánh, Issue và PR dưới đây được tuân thủ nghiêm túc; riêng bước **review chéo** cần phối hợp với **Mentor hoặc người review được BTC ITSC Commit chấp nhận** (tuyệt đối không tự giả lập review).
 
-- Không push trực tiếp lên `main`. Mọi thay đổi của đội đi qua Pull Request.
-- Tính năng dùng branch `feature/<ten-tinh-nang>`, sửa lỗi dùng `fix/<ten-loi>`.
-- PR chỉ được merge sau khi ít nhất một thành viên khác trong đội review và approve.
-- Mỗi thành viên cần tối thiểu hai PR hợp lệ được merge vào `main`. BTC xác nhận cách tính PR tài liệu, test, onboarding và bài bù; chưa mặc định những PR này được tính.
-- Bài bù nộp qua PR cho mentor theo hướng dẫn riêng của BTC.
+## Quy trình GitHub áp dụng
 
-## Quy ước làm việc của đội
+`Issue → Feature Branch → Pull Request → Review → Merge vào main`
 
-Đây là quy ước triển khai đơn giản giúp 4 thành viên (và AI hỗ trợ) phối hợp mượt mà:
+- `main` là nhánh ổn định; **không push trực tiếp lên `main`**.
+- Mỗi công việc đều bắt đầu từ **Issue** có mục tiêu, phụ thuộc và tiêu chí hoàn thành rõ ràng.
+- Tạo branch riêng từ `main` cho từng Issue:
+  - Tính năng / công việc mới: `feature/<issue-id>-<mo-ta-ngan>` (chữ thường, không dấu, gạch ngang).
+  - Sửa lỗi: `fix/<issue-id>-<mo-ta-ngan>`.
+- Commit message rõ ràng theo Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
+- Mỗi PR phải:
+  - Liên kết Issue (`Closes #<số_issue>`).
+  - Mô tả thay đổi, cách kiểm tra và kết quả thực tế (không ghi đạt nếu chưa chạy).
+  - Đạt kiểm tra CI (`.github/workflows/ci.yml`: `lint`, `typecheck`, `test`, `build`).
+- Không tạo PR hình thức, không chia nhỏ vô nghĩa để tăng số lượng PR.
+- Đề xuất **Squash and merge** và xóa branch sau khi merge.
 
-- Tạo Issue có mục tiêu và tiêu chí nghiệm thu trước khi làm; một assignee chịu trách nhiệm chính.
-- Branch viết thường, không dấu, nối từ bằng dấu gạch ngang. Thay đổi tài liệu hoặc công cụ dùng `feature/<mo-ta-cong-viec>` để giữ hai nhóm tên branch đơn giản.
-- Commit rõ nội dung: `docs: bo sung huong dan`, `feat: them ...`, `fix: sua ...`, `test: kiem tra ...`, `chore: cap nhat ...`.
-- Một PR giải quyết một mục tiêu nhỏ, liên kết Issue (`Closes #...`), ghi cách kiểm tra. Mở Draft PR khi muốn xin góp ý sớm.
-- Chọn reviewer là đồng đội khác; luân phiên để mọi người thực hành. Mentor hỗ trợ khi vướng, không thay thế approval của đồng đội.
-- Đề xuất **Squash and merge** và xóa branch sau merge để lịch sử `main` dễ đọc.
+## Phối hợp Review chéo (Quy định ITSC Commit)
 
-## Checklist trước merge
+- Quy định cuộc thi yêu cầu PR phải được review chéo trước khi merge.
+- Vì dự án chỉ có 1 thành viên phát triển, tác giả **không tự approve/review** và **không tạo tài khoản/reviewer giả**.
+- Cách phối hợp đề xuất:
+  1. Mời **Mentor** hoặc **người review được BTC chỉ định** làm Collaborator (hoặc Reviewer) của repo.
+  2. Mở PR hoàn chỉnh kèm `git diff` sạch, kết quả chạy test/build và checklist đầy đủ để Mentor/Reviewer kiểm tra và approve trước khi merge vào `main`.
 
-- [ ] Thay đổi đáp ứng tiêu chí nghiệm thu của Issue.
-- [ ] Tác giả đọc `git diff` và giải thích được thay đổi, kể cả code AI tạo.
-- [ ] Có hướng dẫn kiểm tra và kết quả thực tế (happy path, dữ liệu sai, dữ liệu trống) trong PR.
-- [ ] Lệnh kiểm tra/build của stack đã đạt; nếu chưa có test tự động thì ghi rõ cách kiểm tra thủ công.
-- [ ] Không chứa secret, `.env` thật, dữ liệu cá nhân không cần thiết hoặc file sinh tự động.
-- [ ] Tài liệu (`README.md`, `docs/design.md`) được cập nhật nếu cách chạy hoặc cấu trúc thay đổi.
-- [ ] Một đồng đội khác đã approve; góp ý yêu cầu sửa đã được xử lý.
-- [ ] Không có conflict và các kiểm tra bắt buộc trên GitHub (nếu có) đã đạt.
+## Checklist trước khi merge
 
-## Review có trách nhiệm
-
-Reviewer đọc diff, đối chiếu Issue và thử kiểm tra theo PR. Với UI, xem cả luồng lỗi, dữ liệu trống và hiển thị trên màn hình hẹp (mobile). Ghi nhận xét cụ thể: vị trí, vấn đề, ảnh hưởng và đề xuất. Không approve chỉ để đủ thủ tục. Sau thay đổi đáng kể, yêu cầu review lại.
-
-Không chia vụn thay đổi vô nghĩa để đủ PR. Không đánh giá cá nhân chỉ bằng số commit hoặc số dòng code. Hướng dẫn thao tác chi tiết: [GitHub workflow](https://github.com/ITSC-PRJ/itsc-solutions-event/blob/main/docs/github-workflow.md).
+- [ ] Thay đổi đáp ứng tiêu chí hoàn thành của Issue.
+- [ ] Tác giả đọc kỹ `git diff` và hiểu rõ toàn bộ code (kể cả phần AI hỗ trợ).
+- [ ] Đã kiểm tra Happy path, Validation/Error state, Empty state và Responsive mobile (~375px với UI).
+- [ ] Các lệnh `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` đều đạt.
+- [ ] Không chứa secret, `.env.local`, `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY` hoặc dữ liệu cá nhân thật.
+- [ ] Tài liệu (`README.md`, `docs/design.md`) được cập nhật khi thay đổi cấu trúc/cách chạy.
+- [ ] Đã có approval từ Mentor / người review được BTC chấp nhận (nếu đã được cấp quyền phối hợp).
